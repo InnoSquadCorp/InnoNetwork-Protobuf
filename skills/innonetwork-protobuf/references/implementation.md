@@ -1,4 +1,4 @@
-# Macro-first HTTP integration — 6.1.1
+# Macro-first HTTP integration — 7.0.0
 
 Link the `InnoNetwork-Protobuf`, `InnoNetwork`, and `SwiftProtobuf` products to
 the application target. Import `InnoNetworkProtobuf` (without the hyphen),
@@ -22,8 +22,8 @@ struct Echo {
 
 The budgets above are illustrative. Choose application-specific values. With an
 application-owned configured client, `try await client.request(Echo(...))`
-returns the message and throws `NetworkError`. `OperationNetworkClient(client:
-client).start(endpoint)` provides the Core operation lifecycle instead.
+returns the message and throws `NetworkError`. `client.start(endpoint)` returns
+the Core operation handle instead; its `value()` throws the same `NetworkError`.
 
 Store body, query and path inputs on a struct. `body` is a generated message or
 optional message; `query` is ordinary `Encodable & Sendable` HTTP query input.
@@ -58,6 +58,6 @@ Use `InnoNetworkTestSupport` in test targets. Its public overload accepts
 explicit `Content-Type: application/protobuf`. Inspect captured bytes/headers and
 decoded values. Do not use `@testable import InnoNetwork` or compiler-host modules.
 
-Immutable sources: [macro declaration](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Sources/InnoNetworkProtobuf/ProtobufAPIDefinition%2BMacro.swift),
-[macro expansion](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Sources/InnoNetworkProtobufMacros/ProtobufAPIDefinitionMacro.swift),
-[mixed external consumer](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Examples/ConsumerSmoke/Sources/ConsumerSmoke/main.swift).
+Candidate sources at the pre-publication commit: [macro declaration](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Sources/InnoNetworkProtobuf/ProtobufAPIDefinition%2BMacro.swift),
+[macro expansion](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Sources/InnoNetworkProtobufMacros/ProtobufAPIDefinitionMacro.swift),
+[mixed external consumer](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Examples/ConsumerSmoke/Sources/ConsumerSmoke/main.swift).

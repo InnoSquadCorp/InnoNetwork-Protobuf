@@ -16,6 +16,8 @@
   `.authentication(.credential(.unsupportedExecution))`.
 - Add the [6.1.1 to 7.0.0 migration notes](docs/MIGRATION_7_0.md) and the Draft
   [7.0.0 release record](docs/releases/7.0.0.md).
+- Move the library-owned skill and its consumer fixture to the 7.0.x line. Its
+  support record names a pre-publication candidate commit until the tag exists.
 
 ### Earlier unreleased changes
 

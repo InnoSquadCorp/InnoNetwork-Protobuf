@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-10-08",
+  "checked_on": "2026-12-28",
   "library": "InnoNetwork-Protobuf",
-  "supported_release_line": "6.1.x",
-  "supported_range": ">=6.1.0 <6.2.0",
+  "supported_release_line": "7.0.x",
+  "supported_range": ">=7.0.0 <7.1.0",
   "include_prereleases": false,
   "repository": "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git",
-  "version": "6.1.1",
-  "revision": "5e5f8316c94358235c3997e70e5e97aadc11df3a",
-  "baseline_kind": "historical_revoked_release_tag",
-  "tag": "6.1.1",
-  "tag_object": "e37446078ad3e3e87e565ca2f1ce539ed75bb39e",
-  "tag_url": "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/tree/6.1.1",
-  "github_release_status": "not_found_at_check",
+  "version": "7.0.0",
+  "revision": "2fb7b6dfd207ace731a4328ad082c7be943d31ae",
+  "baseline_kind": "pre_publication_candidate_commit",
+  "tag": "7.0.0",
+  "tag_object": null,
+  "tag_url": "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/tree/7.0.0",
+  "github_release_status": "not_published_at_check",
   "core_requirement": {
-    "version": "6.1.1",
+    "version": "7.0.0",
     "constraint": "exact",
-    "revision": "44e4ca28c50c03f817231a077c0f3bdfdbc859c8",
-    "release_url": "https://github.com/InnoSquadCorp/InnoNetwork/releases/tag/6.1.1"
+    "revision": "3b7418fdde13320318568f55f39c7c09133722ff",
+    "release_url": "https://github.com/InnoSquadCorp/InnoNetwork/releases/tag/7.0.0"
   },
   "swift_tools_version": "6.2",
   "declared_platform_minimums": {
@@ -30,13 +30,13 @@
   "resolved_dependencies": {
     "innonetwork": {
       "repository": "https://github.com/InnoSquadCorp/InnoNetwork.git",
-      "revision": "44e4ca28c50c03f817231a077c0f3bdfdbc859c8",
-      "version": "6.1.1"
+      "revision": "3b7418fdde13320318568f55f39c7c09133722ff",
+      "version": "7.0.0"
     },
     "innonetwork-protobuf": {
       "repository": "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git",
-      "revision": "5e5f8316c94358235c3997e70e5e97aadc11df3a",
-      "version": "6.1.1"
+      "revision": "2fb7b6dfd207ace731a4328ad082c7be943d31ae",
+      "version": "7.0.0"
     },
     "swift-asn1": {
       "repository": "https://github.com/apple/swift-asn1.git",
@@ -69,6 +69,6 @@
       "version": "604.0.0"
     }
   },
-  "scope": "Exact adapter/Core 6.1.1 tag consumer with SwiftProtobuf 1.38.1 and SwiftSyntax 604.0.0; macro and manual public HTTP paths on macOS. The support range neither invents a 6.1.0 tag nor validates other patches or arbitrary Core 6.1.x versions. Service/device/platform, macro-free, later patches, AI host and public plugin qualification are separate.",
-  "baseline_status": "The original 6.1.1 tag was withdrawn. These immutable pins preserve historical evidence; validate a reissued tag with explicit reviewed release identities."
+  "scope": "Exact adapter/Core 7.0.0 consumer with SwiftProtobuf 1.38.1 and SwiftSyntax 604.0.0; macro and manual public HTTP paths on macOS. The adapter revision is a pre-publication candidate commit, not a tag. The support range neither validates other patches nor arbitrary Core 7.x versions. Service/device/platform, macro-free, later patches, AI host and public plugin qualification are separate.",
+  "baseline_status": "No adapter 7.0.0 tag existed at the check. The adapter pin names the candidate commit that holds the library, tests and documentation for 7.0.0; the tag and tag_url fields name the intended tag, which does not exist yet. Release mode binds the real annotated tag and its commit. Refresh revision, tag_object, baseline_kind and the fixture lock after publication."
 }

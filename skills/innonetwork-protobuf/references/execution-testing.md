@@ -15,10 +15,11 @@ reuse those bytes; another invocation serializes again. A retryable POST needs
 the application's idempotency policy and stable Idempotency-Key, with bounded
 attempts. A media/decode/configuration failure does not justify automatic resend.
 
-`client.request(...)` throws `NetworkError`. `OperationNetworkClient.start(...)`
-returns an operation whose `value()` reports `NetworkFailure`; retain kind,
-deadline stage and cancellation meaning rather than flattening them into a
-generic transport error. Keep ownership of the operation and cancel it at the
+`client.request(...)` throws `NetworkError`. `client.start(...)` returns an
+operation whose `value()` throws the same `NetworkError`. Read `error.summary`
+for the payload-free category, deadline stage and recovery, and keep
+cancellation and timeout meaning rather than flattening them into a generic
+transport error. Keep ownership of the operation and cancel it at the
 application's intended lifetime boundary. Do not add an unrelated detached Task.
 Synchronous codec work cannot be forcibly interrupted; Core checkpoints prevent
 late success after cancellation/deadline. Shutdown rejects subsequent requests.
@@ -53,11 +54,11 @@ and passing control: strict/allowed media, nil/present-empty, exact quota bounda
 status/body mismatch, preflight before encoding, bounded retry with byte reuse,
 or cancellation without late success. Avoid timing sleeps for ownership races.
 
-The bundled exact-tag fixture is reproducible mock evidence. Use actual transport
+The bundled fixture is reproducible mock evidence. Use actual transport
 and an application consumer when the task concerns cache persistence, socket
 cancellation, TLS, device/platform lifecycle or service compatibility. Test runtime
 behavior independently of a model's self-reported success.
 
-Immutable sources: [cache recovery example](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/docs/CACHE_RECOVERY.md),
-[Core boundary tests](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Tests/InnoNetworkProtobufTests/ProtobufCoreBoundaryTests.swift),
-[Core 6.1.1](https://github.com/InnoSquadCorp/InnoNetwork/tree/44e4ca28c50c03f817231a077c0f3bdfdbc859c8).
+Candidate sources at the pre-publication commit: [cache recovery example](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/docs/CACHE_RECOVERY.md),
+[Core boundary tests](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Tests/InnoNetworkProtobufTests/ProtobufCoreBoundaryTests.swift).
+Published [Core 7.0.0](https://github.com/InnoSquadCorp/InnoNetwork/tree/3b7418fdde13320318568f55f39c7c09133722ff).

@@ -1,12 +1,17 @@
 # Current release validation
 
-The original 6.1.1 adapter tag described below was withdrawn. Its recorded
-consumer evidence and bundled lock remain unchanged historical artifacts.
-For a newly issued annotated tag, pass the reviewed commit and tag object:
+The skill targets adapter 7.0.x. Adapter 7.0.0 is an unpublished release
+candidate, so the support record names candidate commit
+`2fb7b6dfd207ace731a4328ad082c7be943d31ae` with `baseline_kind`
+`pre_publication_candidate_commit` and no tag object, and the fixture lock
+carries the same commit. The validation helper has produced no evidence for
+7.0.0. The 6.1.1 evidence at the end of this page is historical and unchanged.
+
+For the published annotated tag, pass the reviewed commit and tag object:
 
 ```bash
 python3 skills/innonetwork-protobuf/scripts/validate_consumer.py \
-  --release-tag 6.1.1 --expected-adapter-revision "$REVIEWED_ADAPTER_SHA" \
+  --release-tag 7.0.0 --expected-adapter-revision "$REVIEWED_ADAPTER_SHA" \
   --expected-tag-object "$REVIEWED_ANNOTATED_TAG_OBJECT" \
   --scratch-path /tmp/protobuf-skill-release
 ```
@@ -22,7 +27,56 @@ validated release tag object and commit outputs. Runtime results for a newly
 issued tag exist only after that job succeeds; local Python fixtures exercise
 orchestration/identity rejection and never count as Swift execution.
 
-## Historical evidence (unchanged baseline)
+Without release arguments the helper checks the recorded pins as they are. That
+cannot pass for 7.0.0 yet: before publication the adapter requirement does not
+resolve, and afterwards the tag commit differs from the candidate commit. After
+publication, refresh `revision`, `tag_object` and `baseline_kind` in
+[support.json](innonetwork-protobuf/references/support.json), the adapter pin
+in the fixture lock and the candidate source links to the published identities,
+and record the release evidence.
+
+## Local candidate check — 2026-12-28
+
+This is not validator evidence. The fixture was copied outside the repository,
+its adapter requirement was replaced with a local path to the candidate
+checkout, and Core stayed the remote `exact: "7.0.0"` requirement.
+
+- Resolution left the seven remote pins of the fixture lock unchanged: Core
+  7.0.0 at `3b7418fdde13320318568f55f39c7c09133722ff`, SwiftProtobuf 1.38.1,
+  SwiftSyntax 604.0.0 and the four transitive pins.
+- `swift test --no-parallel -Xswiftc -strict-concurrency=complete -Xswiftc
+  -warnings-as-errors` passed **14 Swift tests in 1 suite** on macOS 15.8.3
+  x86_64 with Xcode 26.3 / Swift 6.2.4.
+
+It does not show remote resolution of the adapter, a tag identity, clean remote
+checkout identities for all eight packages, or Xcode 27. Those belong to the
+release mode above.
+
+## Validator command limits
+
+Each external command has a recorded timeout: 60 seconds for toolchain and Git
+checks, 600 seconds for resolution, 120 seconds for the dependency graph and
+1,800 seconds for the Swift test/build command. A timeout stops validation with
+exit status 1, preserves the command's partial log and records failed
+`evidence.json` with `timeout_seconds`, `timed_out: true` and no fabricated
+process exit code.
+
+Run the host-independent regression tests with:
+
+```bash
+python3 -B -m unittest discover -s Scripts/automation-tests -p test_skill_consumer.py -v
+```
+
+These tests simulate successful commands, nonzero exits and timeouts during
+toolchain checks, resolution, graph inspection, Git inspection and Swift tests.
+They verify that evidence is written and no later command runs after a timeout;
+they do not compile Swift or replace macOS consumer evidence.
+
+## Historical evidence — 6.1.1 (unchanged)
+
+The rest of this page records the 6.1.1 skill validation of 2026-10-08. The
+machine-readable [consumer evidence](validation/consumer-evidence.json) belongs
+to it and says nothing about 7.0.0.
 
 ### Protobuf skill validation — 2026-10-08
 
@@ -38,7 +92,7 @@ adapter tag in this range is 6.1.1. Other patches keep their actual resolved
 version and need their own manifest/API and consumer checks. This range is not
 a claim that every patch exists, passed, or accepts an arbitrary Core 6.1.x.
 
-## Exact remote consumer
+### Exact remote consumer
 
 ```bash
 python3 skills/innonetwork-protobuf/scripts/validate_consumer.py --scratch-path /tmp/protobuf-skill-validation
@@ -65,27 +119,7 @@ whitespace validation passed. The Python helper uses only the standard library;
 the authoring validator's YAML dependency was installed in an external temporary
 virtual environment, not bundled into the skill.
 
-## Validator command limits
-
-Each external command has a recorded timeout: 60 seconds for toolchain and Git
-checks, 600 seconds for resolution, 120 seconds for the dependency graph and
-1,800 seconds for the Swift test/build command. A timeout stops validation with
-exit status 1, preserves the command's partial log and records failed
-`evidence.json` with `timeout_seconds`, `timed_out: true` and no fabricated
-process exit code.
-
-Run the host-independent regression tests with:
-
-```bash
-python3 -B -m unittest discover -s Scripts/automation-tests -p test_skill_consumer.py -v
-```
-
-These tests simulate successful commands, nonzero exits and timeouts during
-toolchain checks, resolution, graph inspection, Git inspection and Swift tests.
-They verify that evidence is written and no later command runs after a timeout;
-they do not compile Swift or replace the macOS consumer evidence above.
-
-## Source repository checks
+### Source repository checks
 
 - `Scripts/check_static_contracts.sh`: passed, including documentation contracts
   and dependency/candidate/release/workflow guard fixtures.

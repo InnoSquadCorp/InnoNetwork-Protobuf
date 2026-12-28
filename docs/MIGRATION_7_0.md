@@ -77,6 +77,10 @@ do { _ = try await operation.value() }
 catch { if error.summary.category == .cancellation { return } }   // error: NetworkError
 ```
 
+An operation whose `deadline:` has already expired fails before encoding and
+transport with `summary.category == .timeout` and
+`summary.deadlineStage == .requestPreparation`.
+
 ### A response over the byte budget is a policy rejection
 
 Core 6.1.1 reported a response larger than the collection limit as
@@ -153,6 +157,7 @@ or reuse a release tag.
 | --- | --- |
 | `client.start(_:)` with requests and macro endpoints | `ProtobufCodecTests`, `ProtobufMacroTests`, `ProtobufMacroParityTests`, `Examples/ConsumerSmoke` |
 | `value()` throws `NetworkError`; cancellation category | `ProtobufMacroParityTests`; `Examples/ValidationApp` cancels a Core JSON request in flight |
+| Expired operation deadline | Skill consumer fixture, `expiredOperationAndShutdownRejectBeforeTransport` |
 | Response budget through the client | `ProtobufLimitAndReuseTests` (`clientResponseBudgetAtExactSerializedSize`) |
 | Cache hit and interceptor-expanded bodies | `ProtobufCoreBoundaryTests` (`cachedResponseLimit`, `transformedResponseLimit`) |
 | Standalone decoder budget, request budget | `ProtobufLimitAndReuseTests` |

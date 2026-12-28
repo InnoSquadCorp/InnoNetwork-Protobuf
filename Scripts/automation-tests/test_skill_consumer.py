@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "skills/innonetwork-protobuf/scripts/validate_consumer.py"
+SUPPORT = json.loads((SCRIPT.parents[1] / "references/support.json").read_text())
 spec = importlib.util.spec_from_file_location("validate_consumer", SCRIPT)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
@@ -23,7 +24,7 @@ spec.loader.exec_module(validator)
 class SkillConsumerTests(unittest.TestCase):
     """Check command limits and persisted evidence across validation outcomes."""
 
-    def validate(self, failure=None, exit_code=0, release=False, tag_case="valid", release_tag="6.1.1"):
+    def validate(self, failure=None, exit_code=0, release=False, tag_case="valid", release_tag="7.0.0"):
         """Simulate the exact remote graph and optionally fail a labeled command."""
         expected = json.loads((SCRIPT.parents[1] / "references/support.json").read_text())["resolved_dependencies"]
         baseline_bytes = (SCRIPT.parents[1] / "assets/consumer/Package.resolved").read_bytes()
@@ -154,7 +155,11 @@ class SkillConsumerTests(unittest.TestCase):
     def test_release_uses_verified_remote_identity_and_preserves_history(self):
         result, evidence, logs = self.validate(release=True)
         self.assertEqual(result, 0)
-        self.assertEqual(evidence["historical_baseline"]["revision"], "5e5f8316c94358235c3997e70e5e97aadc11df3a")
+        # The recorded baseline survives in the evidence while the tag commit is validated.
+        self.assertRegex(SUPPORT["revision"], r"^[0-9a-f]{40}$")
+        self.assertNotEqual(SUPPORT["revision"], "a" * 40)
+        self.assertEqual(evidence["historical_baseline"],
+                         {key: SUPPORT[key] for key in ("version", "revision", "tag_object")})
         self.assertEqual(evidence["dependencies"]["innonetwork-protobuf"]["revision"], "a" * 40)
         self.assertEqual(evidence["release_identity"]["tag_object"], "b" * 40)
         self.assertIn("release-tag-before", logs)
@@ -188,10 +193,10 @@ class SkillConsumerTests(unittest.TestCase):
         self.assertNotEqual(evidence["seed_input_sha256"]["Package.resolved"], evidence["validation_input_sha256"]["Package.resolved"])
 
     def test_release_preserves_exact_prefixed_tag_identity(self):
-        result, evidence, _ = self.validate(release=True, release_tag="v6.1.1")
+        result, evidence, _ = self.validate(release=True, release_tag="v7.0.0")
         self.assertEqual(result, 0)
-        self.assertEqual(evidence["release_identity"]["tag"], "v6.1.1")
-        self.assertIn("refs/tags/v6.1.1", evidence["commands"][0]["argv"])
+        self.assertEqual(evidence["release_identity"]["tag"], "v7.0.0")
+        self.assertIn("refs/tags/v7.0.0", evidence["commands"][0]["argv"])
 
     def test_graph_warning_is_preserved_separately_from_json(self):
         result, evidence, logs = self.validate(release=True)
