@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[**breaking 7.0.0 release line**](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+[**breaking 7.0.0 release line**](docs/releases/7.0.0.md)
 
 <!-- release-candidate -->
 7.0.0 is an unpublished release candidate, so its release page does not exist yet; the latest published adapter is [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), which requires InnoNetwork 6.1.1 exactly.

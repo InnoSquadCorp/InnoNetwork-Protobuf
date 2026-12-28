@@ -148,8 +148,19 @@ catch NetworkError.authentication(.credential(let failure)) {
 
 ## Rollback
 
-Restore the previous lockfile pair, adapter 6.1.1 with Core 6.1.1. Do not move
-or reuse a release tag.
+Revert the whole upgrade, not only the lockfile:
+
+1. In `Package.swift`, change both requirements back: InnoNetwork to
+   `exact: "6.1.1"` and InnoNetwork-Protobuf to `from: "6.1.1"`. A lockfile
+   that pins 6.1.1 does not satisfy requirements that still name 7.0.0.
+2. Restore the call sites and `catch` patterns changed under
+   [Source changes](#source-changes) to their 6.1.1 form. Core 6.1.1 has no
+   `client.start(_:)`, and its `NetworkError` has neither `.policyRejected` nor
+   `.authentication`, so the 7.0.0 forms do not compile against it.
+3. Resolve again and confirm that `Package.resolved` pins both the adapter and
+   Core at 6.1.1.
+
+Do not move or reuse a release tag.
 
 ## Where each item is exercised
 

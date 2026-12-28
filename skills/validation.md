@@ -31,9 +31,12 @@ Without release arguments the helper checks the recorded pins as they are. That
 cannot pass for 7.0.0 yet: before publication the adapter requirement does not
 resolve, and afterwards the tag commit differs from the candidate commit. After
 publication, refresh `revision`, `tag_object` and `baseline_kind` in
-[support.json](innonetwork-protobuf/references/support.json), the adapter pin
-in the fixture lock and the candidate source links to the published identities,
-and record the release evidence.
+[support.json](innonetwork-protobuf/references/support.json), and set
+`resolved_dependencies.innonetwork-protobuf.revision` in the same file to the
+tag commit that the top-level `revision` names. The helper stops with
+`Library support and dependency record disagree` while the two differ. Refresh
+the adapter pin in the fixture lock and the candidate source links to the
+published identities as well, and record the release evidence.
 
 ## Local candidate check — 2026-12-28
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+[7.0.0](docs/releases/7.0.0.md)
 
 <!-- release-candidate -->
 7.0.0 — ещё не опубликованный релиз-кандидат, поэтому страницы релиза пока нет; последняя опубликованная версия адаптера — [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), ей требуется строго InnoNetwork 6.1.1.

@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+[7.0.0](docs/releases/7.0.0.md)
 
 <!-- release-candidate -->
 7.0.0은 아직 공개되지 않은 릴리스 후보여서 릴리스 페이지가 없으며, 공개된 최신 어댑터는 InnoNetwork 6.1.1을 정확히 요구하는 [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)입니다.

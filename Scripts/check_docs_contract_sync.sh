@@ -51,7 +51,9 @@ grep -Fq 'InnoNetwork/blob/7.0.0/docs/Migration-7.0.0.md' docs/MIGRATION_7_0.md
 [[ "$(grep -c '^Release-Status:' docs/releases/7.0.0.md)" == 1 ]] \
   || { echo 'docs/releases/7.0.0.md needs exactly one Release-Status line' >&2; exit 1; }
 # Draft notes and candidate wording go together. A Ready commit is the one that is
-# tagged, so it must not still tell readers that 7.0.0 is unpublished.
+# tagged, so it must not still tell readers that 7.0.0 is unpublished. The marker
+# and the English wording are checked here; check_readme_parity.py checks the
+# notice's shape and the release link in all seven languages, without wording.
 quick_starts=(README.md README.ko.md README.es.md README.de.md README.zh-Hans.md README.ja.md README.ru.md)
 if grep -Fxq 'Release-Status: Draft' docs/releases/7.0.0.md; then
   for readme in "${quick_starts[@]}"; do
@@ -89,6 +91,7 @@ ruby -e '
 '
 python3 Scripts/check_readme_parity.py
 python3 Scripts/test_readme_parity_encoding.py
+python3 Scripts/test_readme_release_state.py
 echo 'docs-contract-sync: OK'
 
 # One shared fixture implementation is used only by validation packages.
