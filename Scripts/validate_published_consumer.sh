@@ -4,8 +4,8 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version="${1:?Expected adapter version}"
 expected_sha="${2:?Expected adapter commit}"
-[[ "$version" == 6.1.1 && "$expected_sha" =~ ^[0-9a-f]{40}$ ]] || {
-  echo 'Expected release 6.1.1 and an exact commit SHA' >&2; exit 64;
+[[ "$version" == 7.0.0 && "$expected_sha" =~ ^[0-9a-f]{40}$ ]] || {
+  echo 'Expected release 7.0.0 and an exact commit SHA' >&2; exit 64;
 }
 unset INNONETWORK_LOCAL_PATH
 workspace="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/protobuf-published.XXXXXX")"
@@ -22,10 +22,10 @@ p = Path(sys.argv[1])
 s = p.read_text()
 old = '.package(name: "InnoNetwork-Protobuf", path: "../..")'
 assert s.count(old) == 1
-s = s.replace(old, '.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", exact: "6.1.1")')
+s = s.replace(old, '.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", exact: "7.0.0")')
 a = s.index('let innoNetworkDependency: Package.Dependency')
 b = s.index('let package = Package(', a)
-s = s[:a] + 'let innoNetworkDependency: Package.Dependency = .package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1")\n\n' + s[b:]
+s = s[:a] + 'let innoNetworkDependency: Package.Dependency = .package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0")\n\n' + s[b:]
 assert 'path:' not in s and 'INNONETWORK_LOCAL_PATH' not in s
 p.write_text(s)
 PY

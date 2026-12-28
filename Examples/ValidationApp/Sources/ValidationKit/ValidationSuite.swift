@@ -81,16 +81,15 @@ public enum ValidationSuite {
                 _ = try await limited.request(JSONFixtureRequest(route: "oversize"))
                 throw CheckFailure(message: "Oversize unexpectedly succeeded")
             } catch let error as NetworkError {
-                let failure = NetworkFailure(migratingV5: error)
-                try require(
-                    failure.code == NetworkErrorCode.responseBodyLimitExceeded.rawValue,
-                    "Unexpected limit failure: \(failure)")
+                guard case .policyRejected(.responseBodyLimitExceeded) = error else {
+                    throw CheckFailure(message: "Unexpected limit failure: \(error.summary)")
+                }
                 return "4 KiB response rejected by a 128-byte budget"
             }
         }
         await limited.shutdown()
         await check("In-flight cancellation") {
-            let operation = OperationNetworkClient(client: client).start(JSONFixtureRequest(route: "delay"))
+            let operation = client.start(JSONFixtureRequest(route: "delay"))
             // Observe server entry, not an arbitrary sleep before cancellation.
             let deadline = ContinuousClock.now + .seconds(5)
             while fixture.count("/delay") == 0 && ContinuousClock.now < deadline {
@@ -104,8 +103,9 @@ public enum ValidationSuite {
             do {
                 _ = try await operation.value()
                 throw CheckFailure(message: "Cancelled operation succeeded")
-            } catch let failure as NetworkFailure {
-                try require(failure.kind == .cancelled, "Unexpected cancellation: \(failure)")
+            } catch let error as NetworkError {
+                let summary = error.summary
+                try require(summary.category == .cancellation, "Unexpected cancellation: \(summary)")
                 return "Cancelled after server admission; terminal cancelled failure"
             }
         }

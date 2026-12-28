@@ -146,8 +146,9 @@ struct ProtobufCoreBoundaryTests {
         do {
             _ = try await execute(core, style: style, limit: 1)
             Issue.record("Cached bytes bypassed caller cap")
-        } catch NetworkError.underlying(let error, _) {
-            #expect(error.code == NetworkErrorCode.responseBodyLimitExceeded.rawValue)
+        } catch NetworkError.policyRejected(.responseBodyLimitExceeded(let limit, let observed)) {
+            #expect(limit == 1)
+            #expect(observed > limit)
         }
         #expect(try await execute(core, style: style, limit: 100) == message())
         #expect(session.capturedRequestsInOrder.count == 1)
@@ -187,8 +188,9 @@ struct ProtobufCoreBoundaryTests {
         do {
             _ = try await execute(core, style: style, limit: 1)
             Issue.record("Transformed bytes bypassed caller cap")
-        } catch NetworkError.underlying(let error, _) {
-            #expect(error.code == NetworkErrorCode.responseBodyLimitExceeded.rawValue)
+        } catch NetworkError.policyRejected(.responseBodyLimitExceeded(let limit, let observed)) {
+            #expect(limit == 1)
+            #expect(observed > limit)
         }
         #expect(try await execute(core, style: style, limit: 100) == message())
     }

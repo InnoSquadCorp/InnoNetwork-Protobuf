@@ -47,7 +47,17 @@ private struct UnusedProtobufCredentialProvider: RequestCredentialProvider {
     }
 }
 
-@Suite("Core 6.1.1 named credential boundary")
+/// Core 7.0 reports a named-credential rejection as an authentication failure
+/// that carries the request-security reason; 6.x wrapped it in `.underlying`.
+private func expectUnsupportedNamedCredentials(_ error: NetworkError) {
+    guard case .authentication(.credential(let failure)) = error else {
+        Issue.record("Unexpected credential boundary error: \(error)")
+        return
+    }
+    #expect(failure == .unsupportedExecution)
+}
+
+@Suite("Core 7.0.0 named credential boundary")
 struct ProtobufRequestSecurityBoundaryTests {
     @Test(arguments: [false, true])
     func rejectsNamedCredentialsBeforeProtobufFactoryAndTransport(operationRoute: Bool) async throws {
@@ -68,29 +78,21 @@ struct ProtobufRequestSecurityBoundaryTests {
 
         if operationRoute {
             do {
-                _ = try await OperationNetworkClient(client: concrete).start(secured).value()
+                _ = try await concrete.start(secured).value()
                 Issue.record("Named protobuf credentials unexpectedly succeeded")
-            } catch let failure {
-                let expected = NetworkFailure(migratingV5: .underlying(
-                    SendableUnderlyingError(
-                        domain: "InnoNetwork.RequestSecurity",
-                        code: RequestSecurityFailure.unsupportedExecution.rawValue,
-                        message: "Expected credential boundary rejection"), nil))
-                #expect(failure.kind == .configuration)
-                #expect(failure.recovery == .doNotRetry)
-                #expect(failure.code == expected.code)
+            } catch {
+                expectUnsupportedNamedCredentials(error)
+                let summary = error.summary
+                #expect(summary.category == .authentication)
+                #expect(summary.recovery == .doNotRetry)
+                #expect(summary.code == NetworkErrorCode.requestCredentialFailed.rawValue)
             }
         } else {
             do {
                 _ = try await client.request(secured)
                 Issue.record("Named protobuf credentials unexpectedly succeeded")
             } catch {
-                if case .underlying(let failure, _) = error {
-                    #expect(failure.domain == "InnoNetwork.RequestSecurity")
-                    #expect(failure.code == RequestSecurityFailure.unsupportedExecution.rawValue)
-                } else {
-                    Issue.record("Unexpected credential boundary error: \(error)")
-                }
+                expectUnsupportedNamedCredentials(error)
             }
         }
         #expect(factoryCalls.withLock { $0 } == 0)
@@ -98,7 +100,7 @@ struct ProtobufRequestSecurityBoundaryTests {
 
         // The same factory and transport work when named credentials are absent.
         if operationRoute {
-            #expect(try await OperationNetworkClient(client: concrete).start(base).value() == Google_Protobuf_Empty())
+            #expect(try await concrete.start(base).value() == Google_Protobuf_Empty())
         } else {
             #expect(try await client.request(base) == Google_Protobuf_Empty())
         }

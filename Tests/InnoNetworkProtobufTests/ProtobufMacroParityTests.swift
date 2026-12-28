@@ -197,14 +197,14 @@ struct ProtobufMacroParityTests {
         let session = MockURLSession()
         let client = DefaultNetworkClient(
             configuration: .safeDefaults(baseURL: URL(string: "https://example.com")!), session: session)
-        let handle = OperationNetworkClient(client: client).start(endpoint)
+        let handle = client.start(endpoint)
         var iterator = entered.makeAsyncIterator()
         await iterator.next()
         handle.cancel()
         do {
             _ = try await handle.value()
             Issue.record("cancellation ignored")
-        } catch { #expect(error.kind == .cancelled) }
+        } catch { #expect(error.summary.category == .cancellation) }
         var failed = 0
         for await event in handle.events { if case .failed = event { failed += 1 } }
         #expect(failed == 1)

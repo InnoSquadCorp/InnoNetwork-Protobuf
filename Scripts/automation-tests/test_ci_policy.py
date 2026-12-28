@@ -134,12 +134,12 @@ class WorkflowTests(unittest.TestCase):
         import re
         manifests = ['Package.swift', 'Examples/ConsumerSmoke/Package.swift',
                      'Examples/ManualConsumerSmoke/Package.swift', 'Examples/ValidationApp/Package.swift']
-        pattern = r'url:\s*"https://github\.com/InnoSquadCorp/InnoNetwork\.git",\s*exact:\s*"6\.1\.1"'
+        pattern = r'url:\s*"https://github\.com/InnoSquadCorp/InnoNetwork\.git",\s*exact:\s*"7\.0\.0"'
         for name in manifests:
             with self.subTest(manifest=name):
                 self.assertEqual(len(re.findall(pattern, (ROOT / name).read_text())), 1)
         self.assertEqual((ROOT / '.github/core-candidate.sha').read_text().strip(),
-                         '44e4ca28c50c03f817231a077c0f3bdfdbc859c8')
+                         '3b7418fdde13320318568f55f39c7c09133722ff')
 
     def test_integrated_gates_keep_candidate_and_main_guarantees(self):
         jobs = self.ci['jobs']
