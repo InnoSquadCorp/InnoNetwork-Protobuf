@@ -2,7 +2,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
+[7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+
+<!-- release-candidate -->
+7.0.0 ist ein noch nicht veröffentlichter Release-Kandidat, dessen Release-Seite noch nicht existiert; der neueste veröffentlichte Adapter ist [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1) und erfordert exakt InnoNetwork 6.1.1.
 
 <!-- section:1 -->
 ## Umfang
@@ -14,7 +17,7 @@ Die sieben Schnellstarts behandeln dieselbe stabile Version, Installation, Beisp
 <!-- section:2 -->
 ## Voraussetzungen
 
-Swift 6.2 oder neuer, Swift-6-Sprachmodus. Nur Apple: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core ist exakt auf InnoNetwork 6.1.1 festgelegt.
+Swift 6.2 oder neuer, Swift-6-Sprachmodus. Nur Apple: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core ist exakt auf InnoNetwork 7.0.0 festgelegt.
 
 SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 
@@ -24,8 +27,8 @@ SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 Füge diese Paketabhängigkeiten und anschließend die Produkte dem verwendenden Target hinzu.
 
 ```swift
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "7.0.0"),
 .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
 ```
 
@@ -75,7 +78,7 @@ Die Ausführung wirft NetworkError. Konfigurations-, Kodierungs- und ungültige 
 <!-- section:6 -->
 ## Migration
 
-Ein fehlender Body unterscheidet sich von einer Nachricht mit Null-Byte-Kodierung. Für HTTP 204/205 dienen response: .empty() und EmptyResponse; Google_Protobuf_Empty ist eine Protobuf-Nachricht. Standard ist application/protobuf, das Legacy-Format ist optional. Kein automatisches erneutes Senden nach 415. Ersetze bei der Migration von 3.0.1 alte Protokolle, Client und ProtobufCodingOptions durch das Makro oder EncodedAPIDefinition und getrennte ProtobufCodecOptions.
+Ein fehlender Body unterscheidet sich von einer Nachricht mit Null-Byte-Kodierung. Für HTTP 204/205 dienen response: .empty() und EmptyResponse; Google_Protobuf_Empty ist eine Protobuf-Nachricht. Standard ist application/protobuf, das Legacy-Format ist optional. Kein automatisches erneutes Senden nach 415. Ersetze bei der Migration von 3.0.1 alte Protokolle, Client und ProtobufCodingOptions durch das Makro oder EncodedAPIDefinition und getrennte ProtobufCodecOptions. Ab 6.1.1 werden Core und Adapter gemeinsam aktualisiert: Operationen starten mit client.start(request), der nutzlastfreie Wert steht in error.summary, da OperationNetworkClient und NetworkFailure entfernt wurden, und eine Antwort über dem Byte-Limit wird als .policyRejected(.responseBodyLimitExceeded(...)) statt .underlying erkannt.
 
 <!-- section:7 -->
 ## Dokumentation und Prüfung
@@ -84,10 +87,11 @@ Führe diese Prüfungen im Repository aus. Statische Prüfungen ersetzen weder S
 
 - [Technical guide (English)](docs/GUIDE.md)
 - [Documentation map / historical evidence](docs/README.md)
-- [Migration (English)](docs/MIGRATION_6_0.md)
+- [Migration from 6.1.1 (English)](docs/MIGRATION_7_0.md)
+- [Migration from 3.0.1 (English)](docs/MIGRATION_6_0.md)
 - [API stability](API_STABILITY.md)
 - [AI development skill](skills/README.md)
-- [Release qualification record](docs/releases/6.1.1.md)
+- [Release qualification record](docs/releases/7.0.0.md)
 - [Roadmap](docs/ROADMAP.md)
 - [MIT License](LICENSE)
 

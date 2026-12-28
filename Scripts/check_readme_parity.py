@@ -24,7 +24,7 @@ for path in files:
     for sibling in files:
         if f']({sibling.name})' not in text:
             errors.append(f'{path.name}: missing language link {sibling.name}')
-    if '/releases/tag/6.1.1' not in text:
+    if '/releases/tag/7.0.0' not in text:
         errors.append(f'{path.name}: missing stable release link')
 # Check all Markdown paths, including historical evidence. External reachability
 # and DocC symbol resolution are deliberately outside this no-network check.

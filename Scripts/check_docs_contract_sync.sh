@@ -2,7 +2,8 @@
 set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
-for path in README.md API_STABILITY.md SECURITY.md CHANGELOG.md docs/MIGRATION_6_0.md docs/IMPLEMENTATION_6_0.md docs/releases/6.1.1.md docs/COMPATIBILITY_6_0.md; do
+for path in README.md API_STABILITY.md SECURITY.md CHANGELOG.md docs/MIGRATION_6_0.md docs/MIGRATION_7_0.md \
+  docs/IMPLEMENTATION_6_0.md docs/releases/6.1.1.md docs/releases/7.0.0.md docs/COMPATIBILITY_6_0.md; do
   [[ -f "$path" ]] || { echo "Missing $path" >&2; exit 1; }
 done
 for section in Stable 'Provisionally Stable' Internal/Operational; do
@@ -27,10 +28,12 @@ documented_stable="$(awk '/^## Stable$/ { active=1; next } /^## / { active=0 } a
 [[ "$(grep -c 'static func protobuf' Sources/InnoNetworkProtobuf/ProtobufCodec.swift)" == 7 ]] \
   || { echo 'Expected five request factories, body encoder and response decoder' >&2; exit 1; }
 for manifest in Package.swift Examples/ConsumerSmoke/Package.swift Examples/ManualConsumerSmoke/Package.swift Examples/ValidationApp/Package.swift; do
-  grep -Fq 'exact: "6.1.1"' "$manifest"
+  grep -Fq 'exact: "7.0.0"' "$manifest" || { echo "$manifest must pin InnoNetwork exactly to 7.0.0" >&2; exit 1; }
 done
-grep -Fxq '44e4ca28c50c03f817231a077c0f3bdfdbc859c8' .github/core-candidate.sha
-grep -Fq 'exact: "6.1.1"' README.md
+grep -Fxq '3b7418fdde13320318568f55f39c7c09133722ff' .github/core-candidate.sha \
+  || { echo 'The paired Core candidate must be the published 7.0.0 commit' >&2; exit 1; }
+grep -Fq 'InnoNetwork.git", exact: "7.0.0"' README.md
+grep -Fq 'InnoNetwork-Protobuf.git", from: "7.0.0"' README.md
 grep -Fq 'from: "1.38.1"' Package.swift
 grep -Fq 'traits: []' Package.swift
 grep -Fq 'traits: []' Examples/ManualConsumerSmoke/Package.swift
@@ -41,7 +44,35 @@ grep -Fq '@APIDefinition' Examples/ConsumerSmoke/Sources/ConsumerSmoke/main.swif
 grep -Fq 'import InnoNetworkProtobuf' README.md
 grep -Fq 'https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git' README.md
 grep -Fq 'Release-Status:' docs/releases/6.1.1.md
-grep -Fq '**breaking 6.1.1 release line**' README.md
+grep -Fq '**breaking 7.0.0 release line**' README.md
+grep -Fq '](docs/MIGRATION_7_0.md)' README.md
+grep -Fq '](docs/releases/7.0.0.md)' README.md
+grep -Fq 'InnoNetwork/blob/7.0.0/docs/Migration-7.0.0.md' docs/MIGRATION_7_0.md
+[[ "$(grep -c '^Release-Status:' docs/releases/7.0.0.md)" == 1 ]] \
+  || { echo 'docs/releases/7.0.0.md needs exactly one Release-Status line' >&2; exit 1; }
+# Draft notes and candidate wording go together. A Ready commit is the one that is
+# tagged, so it must not still tell readers that 7.0.0 is unpublished.
+quick_starts=(README.md README.ko.md README.es.md README.de.md README.zh-Hans.md README.ja.md README.ru.md)
+if grep -Fxq 'Release-Status: Draft' docs/releases/7.0.0.md; then
+  for readme in "${quick_starts[@]}"; do
+    grep -Fxq '<!-- release-candidate -->' "$readme" \
+      || { echo "$readme: the release-candidate notice is required while 7.0.0 is Draft" >&2; exit 1; }
+    grep -Fq '/releases/tag/6.1.1' "$readme" \
+      || { echo "$readme: the candidate notice must name the latest published adapter" >&2; exit 1; }
+  done
+  grep -Fq 'unpublished release candidate' README.md
+else
+  grep -Fxq 'Release-Status: Ready' docs/releases/7.0.0.md \
+    || { echo 'docs/releases/7.0.0.md must be Draft or Ready' >&2; exit 1; }
+  for readme in "${quick_starts[@]}"; do
+    ! grep -Fq '<!-- release-candidate -->' "$readme" \
+      || { echo "$readme: remove the release-candidate notice before Ready" >&2; exit 1; }
+  done
+  if grep -n -E 'unpublished release candidate|is not published|\((Draft; )?not published\)|once the 7\.0\.0 tag is published' \
+    README.md docs/GUIDE.md docs/README.md docs/ROADMAP.md docs/MIGRATION_7_0.md SECURITY.md CHANGELOG.md; then
+    echo 'Candidate wording remains in a Ready release' >&2; exit 1
+  fi
+fi
 grep -Fq 'Historical evidence for the superseded SPI adapter' docs/COMPATIBILITY_6_0.md
 if grep -ERn '@_spi|protocol ProtobufAPIDefinition|ProtobufNetworkClient|ProtobufEmptyResponse|HTTPEmptyResponseMessage|protobufEmptyCapable' Sources SmokeTests Examples/ConsumerSmoke/Sources; then
   echo 'Removed runtime surface or SPI reintroduced' >&2; exit 1

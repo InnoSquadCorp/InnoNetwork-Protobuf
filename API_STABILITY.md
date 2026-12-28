@@ -1,6 +1,7 @@
 # API Stability
 
-This ledger describes the 6.1.1 redesign, not the released 3.x API.
+This ledger describes the codec surface that the 6.1.1 redesign introduced and
+that 7.0.0 carries unchanged, not the released 3.x API.
 No GeneratedClientSupport SPI is imported by this package.
 
 ## Stable
@@ -33,16 +34,20 @@ No GeneratedClientSupport SPI is imported by this package.
 
 ## Contract
 
-Stable compatibility begins with publication of this major. Request execution,
-typed NetworkError, operation lifecycle and HTTP no-content belong to core 6.1+.
+Stable compatibility began with publication of 6.1.1 and continues in 7.0.0,
+whose adapter API is unchanged. Request execution, typed NetworkError, operation
+lifecycle and HTTP no-content belong to core; adapter 7.0.0 requires core 7.0.0
+exactly.
 Every factory requires explicit `auth`. Default media validation is strict;
 legacy/missing response headers require explicit codec policy. Byte quotas are
 not promises about peak encoder memory. Generated message unknown fields retain
 SwiftProtobuf equality/serialization semantics.
 
-Removed in this major: the old `ProtobufAPIDefinition` **protocol**, `ProtobufNetworkClient`,
+Removed in 6.1.1: the old `ProtobufAPIDefinition` **protocol**, `ProtobufNetworkClient`,
 `protobufRequest`, `ProtobufEmptyResponse`, `HTTPEmptyResponseMessage`, and
 `protobufEmptyCapable`. See [migration](docs/MIGRATION_6_0.md).
+7.0.0 removes nothing from the adapter. Core 7.0 removes `OperationNetworkClient`
+and `NetworkFailure`; see [6.1.1 to 7.0.0 migration](docs/MIGRATION_7_0.md).
 Both product names still export the `InnoNetworkProtobuf` module.
 The new macro shares the old protocol's spelling, but generates core
 `EncodedAPIDefinition` conformance and cannot be used as a protocol constraint.

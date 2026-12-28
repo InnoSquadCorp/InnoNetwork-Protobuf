@@ -10,10 +10,10 @@ Thanks for contributing to InnoNetwork-Protobuf.
 
 ## Development Setup
 
-The default commands resolve exactly published InnoNetwork 6.1.1.
+The default commands resolve exactly published InnoNetwork 7.0.0.
 For immutable paired validation, set
 `INNONETWORK_LOCAL_PATH` to a clean checkout at `.github/core-candidate.sha`.
-This pin now matches the published 6.1.1 commit. Unset that variable before
+This pin matches the published core 7.0.0 commit. Unset that variable before
 checking the public dependency/release path.
 
 ```bash
@@ -29,7 +29,7 @@ swift run --package-path Examples/ConsumerSmoke LegacyConsumerSmoke
 - Keep public API changes narrow and justified.
 - Update documentation when behavior or contracts change.
 - Add or update tests for any user-visible behavior.
-- Keep examples aligned with `EncodedRequest.protobuf` and core `EncodedRequestClient` / `OperationNetworkClient`.
+- Keep examples aligned with `EncodedRequest.protobuf`, core `EncodedRequestClient` and `client.start(_:)` operation handles.
 - Document any required matching `InnoNetwork` version or branch.
 
 ## Public API Policy

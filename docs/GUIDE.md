@@ -2,13 +2,16 @@
 
 [Seven-language quick start](../README.md) · [Documentation map](README.md)
 
-This is the maintained English advanced reference for stable 6.1.1.
+This is the maintained English advanced reference for the 7.0.0 release
+candidate. Adapter 7.0.0 is not published; the latest published adapter is
+[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1),
+which requires Core 6.1.1 exactly.
 Dated validation reports describe only the revision and environment they tested.
 
 ## AI development skill
 
 The library-owned [InnoNetwork-Protobuf skill](../skills/innonetwork-protobuf/SKILL.md)
-supports stable 6.1.x, with an exact 6.1.1 adapter/Core consumer baseline. Use it
+targets the 7.0.x line, with an exact 7.0.0 adapter/Core consumer fixture. Use it
 with Codex or Claude Code for macro-first integration, codec policy and testing.
 See [installation and source ownership](../skills/README.md) and
 [validation evidence](../skills/validation.md).
@@ -28,19 +31,22 @@ The Swift module remains `InnoNetworkProtobuf`; the preferred library product is
 
 ## Development and publication status
 
-This is the **breaking 6.1.1 release line**. It requires the new
-published InnoNetwork **6.1.1** contract, and SwiftProtobuf 1.38.1+.
-The adapter pins Core to exactly 6.1.1, including its compiler-host support contract.
-The paired validation checkout uses the immutable commit behind the same published tag.
-Published core 6.0.0 cannot compile this adapter. No release/tag is changed by
-local development. Published adapter 3.0.1 belongs with its documented core 3.x.
-See [migration](MIGRATION_6_0.md), [release gates](releases/6.1.1.md), and
+This is the **breaking 7.0.0 release line**, an unpublished release candidate.
+It requires the published InnoNetwork **7.0.0** contract, and SwiftProtobuf 1.38.1+.
+The adapter pins Core to exactly 7.0.0, including its compiler-host support contract.
+The paired validation checkout uses the immutable commit behind the published Core tag.
+Core 6.1.x does not resolve with this adapter, and published adapter 6.1.1 keeps
+requiring Core 6.1.1 exactly. The adapter's own public API is unchanged from 6.1.1.
+No release/tag is changed by local development. Published adapter 3.0.1 belongs
+with its documented core 3.x.
+See [migration from 6.1.1](MIGRATION_7_0.md), [migration from 3.0.1](MIGRATION_6_0.md),
+[release gates](releases/7.0.0.md), and
 [historical macro-first validation](MACRO_FIRST_VALIDATION_6_0.md).
 
 The **Paired candidate** jobs are part of the required CI workflow and check
-the immutable Core 6.1.1 revision on Xcode 26.0.1/27.0. Both the public and paired
+the immutable Core 7.0.0 revision on Xcode 26.0.1/27.0. Both the public and paired
 lanes run real cold/warm loopback consumers. Release validation additionally runs
-fresh-scratch Thread Sanitizer. See [release evidence and gates](releases/6.1.1.md).
+fresh-scratch Thread Sanitizer. See [release evidence and gates](releases/7.0.0.md).
 
 For quick local feedback, run `bash Scripts/check_static_contracts.sh`. The
 independent **Static Contracts (no dependency resolution)** CI job runs this on
@@ -57,11 +63,12 @@ Use a fresh `--scratch-path` to retain failed evidence; pass that same path thro
 Local package paths are checked for consistency, not certified immutable by this
 guard; the paired workflow separately verifies Core with `check_core_candidate.rb`.
 
-Install the published adapter and Core 6.1.1 pair:
+Install the adapter and Core 7.0.0 pair. The adapter requirement resolves only
+once the 7.0.0 tag is published:
 
 ```swift
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "7.0.0"),
 .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
 ```
 
@@ -97,7 +104,7 @@ body.value = "hello"
 let request = Echo(body: body)
 // With an application-owned configured client:
 // let result = try await client.request(request)
-// let operation = OperationNetworkClient(client: client).start(request)
+// let operation = client.start(request)
 // let result = try await operation.value()
 ```
 
@@ -162,17 +169,24 @@ endpoints can conform to core `EncodedAPIDefinition`. Do not implement the remov
 
 `maximumEncodedRequestBytes` is checked **after encoding, before sending**; it does not
 cap temporary allocations. `ProtobufDecodingOptions.maximumEncodedResponseBytes` tightens core's collection cap and
-is rechecked before decoding. Default codec byte limits inherit core/app policy;
+is rechecked before decoding. A response over that budget fails through the client with
+`.policyRejected(.responseBodyLimitExceeded(limitBytes:observedBytes:))`, including a
+cache hit and a body that an interceptor expanded. Default codec byte limits inherit core/app policy;
 there is no invented application payload size. Synchronous codec work is not
 forcibly preempted by cancellation; core checkpoints suppress late success.
 
-Execution throws `NetworkError`. Encoding/invalid-limit/request-budget failures
+Execution throws `NetworkError`, from `client.request(_:)` and from the
+`value()` of an operation started with `client.start(_:)`. `error.summary` is the
+payload-free `NetworkErrorSummary`. Encoding/invalid-limit/request-budget failures
 use `.configuration(reason: .invalidPayload(...))`, not retryable transport errors.
 Decode/media failures use `.decoding(stage: .responseBody, ...)`, with payload-free
 `ProtobufDecodingFailure` domain/codes distinguishing malformed/truncated data,
 invalid UTF-8, missing required fields, nesting limits, extension decoding failures and media.
-Limit/configuration failures retain core `EncodedPayloadFailure` codes. Core HTTP/network/auth errors retain their
-existing meaning. Failure bodies follow core `captureFailurePayload` policy.
+Request-limit/configuration failures, and a response budget checked by a decoder used
+without a client, retain core `EncodedPayloadFailure` codes. A named-credential request
+on an encoded endpoint is rejected before the factory and transport as
+`.authentication(.credential(.unsupportedExecution))`. Other Core HTTP/network/auth errors
+keep their Core meaning. Failure bodies follow core `captureFailurePayload` policy.
 `EncodedRequestOptions.codecObserver` reports stage, byte count, monotonic duration
 and success only, without a body or token. The callback is synchronous and must
 be short. Encoding is measured once per invocation, not once per retry; physical
