@@ -15,7 +15,7 @@ Include:
 
 ## Supported Versions
 
-- Stable 7.0.0 is published; the latest published 7.x is the primary supported line. 6.x receives no further routine maintenance after the 7.0 compatibility reset, as in Core; security reports against it are still assessed according to impact. Critical 3.x reports remain triaged on a best-effort basis; no routine 3.x feature backports are promised.
+- 7.x is the primary supported line from the publication of 7.0.0; report against the latest published 7.x release. From that publication on, 6.x receives no further routine maintenance, as in Core after its 7.0 compatibility reset; security reports against it are still assessed according to impact. Critical 3.x reports remain triaged on a best-effort basis; no routine 3.x feature backports are promised.
 - Codec byte budgets do not bound intermediate encoder allocations. Do not log message bodies or credential-bearing codec errors. Select server-specific request, response and nesting limits.
 
 ## Disclosure

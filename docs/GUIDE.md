@@ -60,7 +60,8 @@ Use a fresh `--scratch-path` to retain failed evidence; pass that same path thro
 Local package paths are checked for consistency, not certified immutable by this
 guard; the paired workflow separately verifies Core with `check_core_candidate.rb`.
 
-Install the published adapter and Core 7.0.0 pair:
+Install the adapter and Core 7.0.0 pair. The adapter requirement resolves from
+the 7.0.0 tag, whose gates the [release record](releases/7.0.0.md) lists:
 
 ```swift
 .package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
