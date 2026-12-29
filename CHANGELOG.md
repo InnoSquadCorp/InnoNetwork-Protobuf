@@ -24,7 +24,8 @@
 
 - Add the library-owned Codex/Claude skill for stable 6.1.x, based on the exact
   6.1.1 adapter/Core tags, with a standalone consumer and validation helper.
-  The 6.1.1 tag already contains it.
+  The 6.1.1 tag is on commit `ba6ab8d`, two commits after the 6.1.1 release
+  change, and already contains the skill.
 
 ## 6.1.1 — binary contract redesign
 
