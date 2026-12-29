@@ -18,9 +18,9 @@ encoding/decoding/media/generated-client candidates. Core 6.1.1 is published and
 
 ## Release qualification
 
-Adapter 7.0.0 is an unpublished release candidate. Its
-[release qualification record](releases/7.0.0.md) is Draft and lists the gates
-that remain before a tag.
+Adapter [7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+is the current release. The [7.0.0 qualification record](releases/7.0.0.md)
+preserves its reviewed gates and evidence.
 
 Adapter [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
 is published. The [6.1.1 qualification record](releases/6.1.1.md) preserves

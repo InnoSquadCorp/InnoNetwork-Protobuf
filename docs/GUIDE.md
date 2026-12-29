@@ -2,10 +2,7 @@
 
 [Seven-language quick start](../README.md) · [Documentation map](README.md)
 
-This is the maintained English advanced reference for the 7.0.0 release
-candidate. Adapter 7.0.0 is not published; the latest published adapter is
-[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1),
-which requires Core 6.1.1 exactly.
+This is the maintained English advanced reference for stable 7.0.0.
 Dated validation reports describe only the revision and environment they tested.
 
 ## AI development skill
@@ -31,8 +28,8 @@ The Swift module remains `InnoNetworkProtobuf`; the preferred library product is
 
 ## Development and publication status
 
-This is the **breaking 7.0.0 release line**, an unpublished release candidate.
-It requires the published InnoNetwork **7.0.0** contract, and SwiftProtobuf 1.38.1+.
+This is the **breaking 7.0.0 release line**. It requires the published
+InnoNetwork **7.0.0** contract, and SwiftProtobuf 1.38.1+.
 The adapter pins Core to exactly 7.0.0, including its compiler-host support contract.
 The paired validation checkout uses the immutable commit behind the published Core tag.
 Core 6.1.x does not resolve with this adapter, and published adapter 6.1.1 keeps
@@ -63,8 +60,8 @@ Use a fresh `--scratch-path` to retain failed evidence; pass that same path thro
 Local package paths are checked for consistency, not certified immutable by this
 guard; the paired workflow separately verifies Core with `check_core_candidate.rb`.
 
-Install the adapter and Core 7.0.0 pair. The adapter requirement resolves only
-once the 7.0.0 tag is published:
+Install the adapter and Core 7.0.0 pair. The adapter requirement resolves from
+the 7.0.0 tag, whose gates the [release record](releases/7.0.0.md) lists:
 
 ```swift
 .package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),

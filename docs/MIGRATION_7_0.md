@@ -1,8 +1,10 @@
 # 6.1.1 to 7.0.0 migration
 
-Adapter 7.0.0 is an unpublished release candidate. Stay on the published
+This page covers the move from the published
 [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
-pair until the adapter 7.0.0 tag exists.
+pair to adapter
+[7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
+with Core 7.0.0.
 
 Adapter 7.0.0 pins InnoNetwork to exactly 7.0.0, and adapter 6.1.1 keeps
 requiring InnoNetwork 6.1.1 exactly. No adapter version accepts both Core

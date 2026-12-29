@@ -1,7 +1,7 @@
 # Documentation map
 
-Current candidate: InnoNetwork-Protobuf 7.0.0, with Core exactly 7.0.0. It is not published.
-Latest published baseline: [InnoNetwork-Protobuf 6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), with Core exactly 6.1.1.
+Current stable baseline: [InnoNetwork-Protobuf 7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0), with Core exactly 7.0.0.
+Previous published baseline: [InnoNetwork-Protobuf 6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), with Core exactly 6.1.1.
 
 The seven README quick starts have matching scope and identical Swift examples.
 The English technical guide holds detailed contracts, examples and validation commands.
@@ -40,6 +40,7 @@ retroactively pass device/service acceptance or validate a later documentation e
 
 ## Release records
 
-- [7.0.0 qualification record](releases/7.0.0.md) (Draft; not published)
+- [7.0.0 qualification record](releases/7.0.0.md)
+- [Published 7.0.0 tag](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
 - [6.1.1 qualification record](releases/6.1.1.md)
 - [Published 6.1.1 tag](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
