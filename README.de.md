@@ -2,10 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[7.0.0](docs/releases/7.0.0.md)
-
-<!-- release-candidate -->
-7.0.0 ist ein noch nicht veröffentlichter Release-Kandidat, dessen Release-Seite noch nicht existiert; der neueste veröffentlichte Adapter ist [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1) und erfordert exakt InnoNetwork 6.1.1.
+[7.0.0](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/7.0.0)
 
 <!-- section:1 -->
 ## Umfang
