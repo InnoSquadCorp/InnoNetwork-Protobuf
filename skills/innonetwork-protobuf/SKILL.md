@@ -5,11 +5,13 @@ description: Implement, test, diagnose, or migrate Swift Protocol Buffers over H
 
 # InnoNetwork-Protobuf
 
-Use the consumer's resolved adapter and Core contracts. This skill supports
-stable **6.1.x** (`>=6.1.0 <6.2.0`); its historical validated baseline is the adapter's
-withdrawn **6.1.1 tag** with **InnoNetwork 6.1.1**. A newly issued tag requires
-its own identity and consumer validation. A support range is not evidence that
-every patch exists or has been tested. See [support.json](references/support.json).
+Use the consumer's resolved adapter and Core contracts. This skill targets the
+**7.0.x** line (`>=7.0.0 <7.1.0`); its consumer fixture pins adapter **7.0.0**
+with **InnoNetwork 7.0.0** exactly. The recorded adapter baseline is a
+pre-publication candidate commit, because no adapter 7.0.0 tag existed when it
+was recorded. A published tag requires its own identity and consumer
+validation. A support range is not evidence that every patch exists or has
+been tested. See [support.json](references/support.json).
 
 ## Establish both dependencies
 
@@ -17,18 +19,22 @@ Read the manifest and applicable lockfile for adapter/Core versions and revision
 products, traits and toolchain. Identify local paths as local. Preserve the
 consumer's chosen versions unless the task calls for a dependency change.
 
-- The 6.1.1 adapter requires **exact Core 6.1.1**, not an arbitrary Core 6.1.x.
+- The 7.0.0 adapter requires **exact Core 7.0.0**, not an arbitrary Core 7.x.
   For another adapter patch, inspect that patch's manifest before selecting its
   Core counterpart; matching version labels do not prove compatible constraints.
-- Keep later stable 6.1.x patches, check their tag/API/manifest differences and
+- Keep later stable 7.0.x patches, check their tag/API/manifest differences and
   test the changed consumer. Do not downgrade to the fixture or claim untested
-  patches passed. No adapter 6.1.0 tag was present at the recorded check.
-- For 3.x, 6.0, 6.2+, prereleases or moving branches, establish their exact surface
+  patches passed.
+- A consumer on adapter 6.1.1 uses Core 6.1.1 exactly and the 6.x operation and
+  error names (`OperationNetworkClient`, `NetworkFailure`). Do not write this
+  skill's 7.0 call sites into it. Keep that pair, or move both packages together
+  with [compatibility and migration](references/compatibility.md).
+- For 3.x, 6.0, 7.1+, prereleases or moving branches, establish their exact surface
   first. The historical 3.x protocol shares the new macro's spelling but is not
-  compatible with it. [Compatibility and migration](references/compatibility.md).
-- For new adoption, verify the actual tag and resolved commit. The 6.1.1 tag was
-  verified separately from its GitHub Release page, which was absent at check.
-  Historical pre-publication wording does not override the verified tag identity.
+  compatible with it.
+- For new adoption, verify the actual tag and resolved commit. No adapter 7.0.0
+  tag existed when this skill was recorded; until one is published, the latest
+  published adapter is 6.1.1 with Core 6.1.1.
 
 ## Choose a workflow
 
@@ -48,7 +54,8 @@ does not need protoc. Existing application schemas keep their generation pipelin
 ## Preserve these contracts
 
 - Link `InnoNetwork-Protobuf`; import `InnoNetworkProtobuf`. Execute through Core's
-  `DefaultNetworkClient`/`EncodedRequestClient` and `OperationNetworkClient`.
+  `DefaultNetworkClient`/`EncodedRequestClient`, and start operation handles with
+  `client.start(_:)`. Requests and operations throw `NetworkError`.
   No SPI, separate transport engine or removed `ProtobufNetworkClient` is needed.
 - Authentication is explicit. Missing required auth is not fixed by weakening it.
 - Request encoding and response decoding have separate options. Compatibility
@@ -71,7 +78,7 @@ exercise macros, optional/empty bodies, directional media, limits, retry reuse,
 auth preflight, payload-free errors, unknown fields and operation deadlines.
 
 ```bash
-python3 scripts/validate_consumer.py --release-tag 6.1.1 \
+python3 scripts/validate_consumer.py --release-tag 7.0.0 \
   --expected-adapter-revision "$REVIEWED_ADAPTER_SHA" \
   --expected-tag-object "$REVIEWED_ANNOTATED_TAG_OBJECT" \
   --scratch-path /tmp/protobuf-skill-validation
@@ -81,9 +88,10 @@ Obtain both expected identities from the reviewed release record. The helper
 compares them with the official remote annotated tag before resolution and again
 after tests; arbitrary input SHAs alone cannot pass. It changes only the adapter
 seed revision in an isolated copy, then requires actual SwiftPM resolution and
-all eight clean remote checkout identities to match. The bundled lock and prior
-evidence remain historical. Without release arguments, the helper attempts only
-the historical pinned fixture and does not validate a newly issued tag.
+all eight clean remote checkout identities to match. The bundled lock names the
+pre-publication candidate commit, which no tag points at. Without release
+arguments the helper checks those recorded pins as they are, so it cannot pass
+for 7.0.0 until the record is refreshed to the published tag.
 
 Run from this skill directory or use the helper's absolute path. It copies the
 fixture outside the skill, verifies remote pins, active graph and clean checkout

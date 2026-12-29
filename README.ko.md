@@ -2,7 +2,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
+[7.0.0](docs/releases/7.0.0.md)
+
+<!-- release-candidate -->
+7.0.0은 아직 공개되지 않은 릴리스 후보여서 릴리스 페이지가 없으며, 공개된 최신 어댑터는 InnoNetwork 6.1.1을 정확히 요구하는 [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)입니다.
 
 <!-- section:1 -->
 ## 범위
@@ -14,7 +17,7 @@ Core의 인코딩 요청 파이프라인을 사용하는 HTTP Protocol Buffers �
 <!-- section:2 -->
 ## 요구 사항
 
-Swift 6.2 이상, Swift 6 언어 모드. Apple 플랫폼 전용: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core 의존성은 InnoNetwork 6.1.1로 정확히 고정됩니다.
+Swift 6.2 이상, Swift 6 언어 모드. Apple 플랫폼 전용: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core 의존성은 InnoNetwork 7.0.0으로 정확히 고정됩니다.
 
 SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 
@@ -24,8 +27,8 @@ SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 패키지 의존성을 추가한 뒤 사용하는 타깃에 제품을 연결하세요.
 
 ```swift
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "7.0.0"),
 .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
 ```
 
@@ -75,7 +78,7 @@ func echo(using client: DefaultNetworkClient) async throws -> Google_Protobuf_St
 <!-- section:6 -->
 ## 마이그레이션
 
-본문 없음과 0바이트로 인코딩된 메시지는 다릅니다. HTTP 204/205에는 response: .empty()와 EmptyResponse를 사용합니다. Google_Protobuf_Empty는 protobuf 메시지입니다. 기본 미디어는 application/protobuf이며 레거시 미디어는 명시적으로 선택합니다. 415 후 자동 재전송하지 않습니다. 3.0.1에서 이전할 때 기존 프로토콜·클라이언트와 ProtobufCodingOptions를 매크로 또는 EncodedAPIDefinition, 방향별 ProtobufCodecOptions로 교체하세요.
+본문 없음과 0바이트로 인코딩된 메시지는 다릅니다. HTTP 204/205에는 response: .empty()와 EmptyResponse를 사용합니다. Google_Protobuf_Empty는 protobuf 메시지입니다. 기본 미디어는 application/protobuf이며 레거시 미디어는 명시적으로 선택합니다. 415 후 자동 재전송하지 않습니다. 3.0.1에서 이전할 때 기존 프로토콜·클라이언트와 ProtobufCodingOptions를 매크로 또는 EncodedAPIDefinition, 방향별 ProtobufCodecOptions로 교체하세요. 6.1.1에서 이전할 때는 Core와 어댑터를 함께 올리세요. OperationNetworkClient와 NetworkFailure가 제거되었으므로 작업은 client.start(request)로 시작하고 페이로드 없는 값은 error.summary에서 읽으며, 바이트 한도를 넘은 응답은 .underlying 대신 .policyRejected(.responseBodyLimitExceeded(...))로 매칭합니다.
 
 <!-- section:7 -->
 ## 문서와 검증
@@ -84,10 +87,11 @@ func echo(using client: DefaultNetworkClient) async throws -> Google_Protobuf_St
 
 - [Technical guide (English)](docs/GUIDE.md)
 - [Documentation map / historical evidence](docs/README.md)
-- [Migration (English)](docs/MIGRATION_6_0.md)
+- [Migration from 6.1.1 (English)](docs/MIGRATION_7_0.md)
+- [Migration from 3.0.1 (English)](docs/MIGRATION_6_0.md)
 - [API stability](API_STABILITY.md)
 - [AI development skill](skills/README.md)
-- [Release qualification record](docs/releases/6.1.1.md)
+- [Release qualification record](docs/releases/7.0.0.md)
 - [Roadmap](docs/ROADMAP.md)
 - [MIT License](LICENSE)
 

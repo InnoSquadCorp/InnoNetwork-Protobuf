@@ -55,10 +55,13 @@ remain required.
   with `EncodedPayloadFailure`; do not classify it as a retryable timeout.
 - Decode/media failures use `.decoding(stage: .responseBody, ...)`. Read
   `ProtobufDecodingFailure.errorDomain` and codes for malformed/truncated messages,
-  invalid UTF-8, required fields, depth, extensions or media. Limit failures retain
-  Core's `EncodedPayloadFailure` codes; Core collection overflow can arrive as
-  `.underlying` with `NetworkErrorCode.responseBodyLimitExceeded` before decoding.
+  invalid UTF-8, required fields, depth, extensions or media.
+- A response over its byte budget arrives through the client as
+  `.policyRejected(.responseBodyLimitExceeded(limitBytes:observedBytes:))`,
+  including a cache hit and an interceptor-expanded body. A decoder used
+  without a client reports `EncodedPayloadFailure.responseBodyLimit` inside
+  `.decoding`. Do not match `.underlying` for either.
 
-Immutable [codec implementation](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Sources/InnoNetworkProtobuf/ProtobufCodec.swift)
-and [boundary tests](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/5e5f8316c94358235c3997e70e5e97aadc11df3a/Tests/InnoNetworkProtobufTests/ProtobufLimitAndReuseTests.swift)
-define the baseline behavior.
+The [codec implementation](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Sources/InnoNetworkProtobuf/ProtobufCodec.swift)
+and [boundary tests](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/blob/2fb7b6dfd207ace731a4328ad082c7be943d31ae/Tests/InnoNetworkProtobufTests/ProtobufLimitAndReuseTests.swift)
+at the pre-publication candidate commit define the baseline behavior.

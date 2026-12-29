@@ -1,7 +1,16 @@
 # Breaking 3.0.1 to 6.1.1 migration
 
 Both adapter 6.1.1 and its exact Core 6.1.1 dependency are published.
-Use the remote dependencies in the [current quick start](../README.md). This is a breaking major upgrade from 3.0.1,
+Use this pair of remote dependencies:
+
+```swift
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
+```
+
+The [current quick start](../README.md) is written for the 7.0.0 line, which
+has its own [migration](MIGRATION_7_0.md). This is a breaking major upgrade from 3.0.1,
 not a patch upgrade from a previously published adapter 6.1.0.
 Do not modify existing Core tags.
 

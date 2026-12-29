@@ -6,7 +6,7 @@ require 'rbconfig'
 sha = File.read(File.expand_path('../.github/core-candidate.sha', __dir__)).strip
 pin = { 'identity' => 'innonetwork', 'kind' => 'remoteSourceControl',
         'location' => 'https://github.com/InnoSquadCorp/InnoNetwork.git',
-        'state' => { 'version' => '6.1.1', 'revision' => sha } }
+        'state' => { 'version' => '7.0.0', 'revision' => sha } }
 Dir.mktmpdir('protobuf-public-core-') do |dir|
   path = File.join(dir, 'Package.resolved')
   check = lambda do |label, pins, expected|

@@ -2,7 +2,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
+[7.0.0](docs/releases/7.0.0.md)
+
+<!-- release-candidate -->
+7.0.0 は未公開のリリース候補で、リリースページはまだ存在しません。公開済みの最新アダプターは [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1) で、InnoNetwork 6.1.1 を厳密に要求します。
 
 <!-- section:1 -->
 ## 対象範囲
@@ -14,7 +17,7 @@ Core のエンコード済みリクエスト実行基盤を利用する HTTP Pro
 <!-- section:2 -->
 ## 動作要件
 
-Swift 6.2 以降、Swift 6 言語モード。Apple 専用: iOS 16+、macOS 14+、tvOS 16+、watchOS 9+、visionOS 1+。Core は InnoNetwork 6.1.1 に厳密に固定されます。
+Swift 6.2 以降、Swift 6 言語モード。Apple 専用: iOS 16+、macOS 14+、tvOS 16+、watchOS 9+、visionOS 1+。Core は InnoNetwork 7.0.0 に厳密に固定されます。
 
 SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 
@@ -24,8 +27,8 @@ SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 以下のパッケージ依存関係を追加し、利用するターゲットに製品を追加してください。
 
 ```swift
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "7.0.0"),
 .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
 ```
 
@@ -75,7 +78,7 @@ func echo(using client: DefaultNetworkClient) async throws -> Google_Protobuf_St
 <!-- section:6 -->
 ## 移行
 
-本文なしと 0 バイトにエンコードされたメッセージは異なります。HTTP 204/205 には response: .empty() と EmptyResponse を使います。Google_Protobuf_Empty は protobuf メッセージです。既定は application/protobuf で、旧形式は明示的に選択します。415 後の自動再送はありません。3.0.1 からの移行では旧プロトコル、クライアント、ProtobufCodingOptions をマクロまたは EncodedAPIDefinition と方向別 ProtobufCodecOptions に置き換えます。
+本文なしと 0 バイトにエンコードされたメッセージは異なります。HTTP 204/205 には response: .empty() と EmptyResponse を使います。Google_Protobuf_Empty は protobuf メッセージです。既定は application/protobuf で、旧形式は明示的に選択します。415 後の自動再送はありません。3.0.1 からの移行では旧プロトコル、クライアント、ProtobufCodingOptions をマクロまたは EncodedAPIDefinition と方向別 ProtobufCodecOptions に置き換えます。6.1.1 からの移行では Core とアダプターを同時に更新します。OperationNetworkClient と NetworkFailure は削除されたため、操作は client.start(request) で開始し、ペイロードを含まない値は error.summary から読み取り、バイト上限を超えた応答は .underlying ではなく .policyRejected(.responseBodyLimitExceeded(...)) として判定します。
 
 <!-- section:7 -->
 ## ドキュメントと検証
@@ -84,10 +87,11 @@ func echo(using client: DefaultNetworkClient) async throws -> Google_Protobuf_St
 
 - [Technical guide (English)](docs/GUIDE.md)
 - [Documentation map / historical evidence](docs/README.md)
-- [Migration (English)](docs/MIGRATION_6_0.md)
+- [Migration from 6.1.1 (English)](docs/MIGRATION_7_0.md)
+- [Migration from 3.0.1 (English)](docs/MIGRATION_6_0.md)
 - [API stability](API_STABILITY.md)
 - [AI development skill](skills/README.md)
-- [Release qualification record](docs/releases/6.1.1.md)
+- [Release qualification record](docs/releases/7.0.0.md)
 - [Roadmap](docs/ROADMAP.md)
 - [MIT License](LICENSE)
 

@@ -28,7 +28,7 @@ session.setScriptedResponses([
 ])
 let client = DefaultNetworkClient(
     configuration: .safeDefaults(baseURL: URL(string: "https://example.com")!), session: session)
-let operation = OperationNetworkClient(client: client).start(request)
+let operation = client.start(request)
 let result = try await operation.value()
 precondition(result == message)
 let encoded = try message.serializedData()

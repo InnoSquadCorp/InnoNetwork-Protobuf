@@ -187,7 +187,7 @@ struct ProtobufCodecTests {
                     body.value = Int32(i)
                     let request = try EncodedRequest<Google_Protobuf_Empty>.protobuf(
                         method: .post, path: "/\(i)", auth: .anonymous, body: body)
-                    _ = try await OperationNetworkClient(client: client).start(request).value()
+                    _ = try await client.start(request).value()
                 }
             }
             try await group.waitForAll()

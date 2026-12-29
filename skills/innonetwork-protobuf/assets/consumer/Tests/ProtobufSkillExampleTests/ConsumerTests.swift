@@ -163,8 +163,9 @@ struct ConsumerTests {
             codec: .init(decoding: .init(maximumEncodedResponseBytes: Int64(bytes.count + delta))))
         if delta < 0 {
             do { _ = try await client.request(request); Issue.record("Expected collection rejection") }
-            catch NetworkError.underlying(let failure, _) {
-                #expect(failure.code == NetworkErrorCode.responseBodyLimitExceeded.rawValue)
+            catch NetworkError.policyRejected(.responseBodyLimitExceeded(let limit, let observed)) {
+                #expect(limit == Int64(bytes.count + delta))
+                #expect(observed > limit)
             }
         } else { #expect(try await client.request(request) == body) }
         #expect(session.capturedRequestsInOrder.count == 1)
@@ -243,9 +244,13 @@ struct ConsumerTests {
         let request = try EncodedRequest<Google_Protobuf_Empty>.protobuf(
             method: .post, path: "/expired", auth: .anonymous, body: message(),
             options: .init(codecObserver: { _ in count.withLock { $0 += 1 } }))
-        let operation = OperationNetworkClient(client: client).start(request, deadline: .init(after: .zero))
+        let operation = client.start(request, deadline: .init(after: .zero))
         do { _ = try await operation.value(); Issue.record("Expected expired operation") }
-        catch { #expect(error.kind == .timeout); #expect(error.deadlineStage == .requestPreparation) }
+        catch {
+            let summary = error.summary
+            #expect(summary.category == .timeout)
+            #expect(summary.deadlineStage == .requestPreparation)
+        }
         await client.shutdown()
         do { _ = try await client.request(request); Issue.record("Expected closed-client rejection") }
         catch NetworkError.cancelled {}

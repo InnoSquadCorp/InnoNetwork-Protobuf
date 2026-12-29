@@ -7,7 +7,7 @@ on:
     inputs:
       version:
         description: Existing release version (validation does not create tags)
-        default: "6.1.1"
+        default: "7.0.0"
         required: true
         type: string
       publish:

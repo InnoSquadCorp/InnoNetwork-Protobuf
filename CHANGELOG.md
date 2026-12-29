@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### 7.0.0 release candidate (not published)
+
+- Breaking: require exactly InnoNetwork 7.0.0 (6.1.1 before). The adapter's own
+  public API is unchanged; upgrade both packages together.
+- Move tests, examples and documentation to the core 7.0 call sites:
+  `client.start(request)` replaces `OperationNetworkClient`, and
+  `NetworkOperation.value()` throws `NetworkError` with `error.summary` as the
+  payload-free value.
+- Expect a response over the byte budget as
+  `.policyRejected(.responseBodyLimitExceeded(limitBytes:observedBytes:))` and a
+  named-credential request on an encoded endpoint as
+  `.authentication(.credential(.unsupportedExecution))`.
+- Add the [6.1.1 to 7.0.0 migration notes](docs/MIGRATION_7_0.md) and the Draft
+  [7.0.0 release record](docs/releases/7.0.0.md).
+- Move the library-owned skill and its consumer fixture to the 7.0.x line. Its
+  support record names a pre-publication candidate commit until the tag exists.
+
+### Earlier unreleased changes
+
 - Add the library-owned Codex/Claude skill for stable 6.1.x, based on the exact
   6.1.1 adapter/Core tags, with a standalone consumer and validation helper.
 
@@ -30,8 +49,8 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on Keep a Changelog. Released 3.x tags remain stable while
-`main` prepares the coordinated 6.1.1 release with InnoNetwork 6.1.1.
+The format is based on Keep a Changelog. Released 3.x and 6.1.1 tags remain
+stable while `main` prepares the coordinated 7.0.0 release with InnoNetwork 7.0.0.
 
 ## Superseded unpublished SPI proposal (historical)
 

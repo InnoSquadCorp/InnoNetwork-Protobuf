@@ -31,8 +31,8 @@ s=(p/'Package.swift').read_text()
 assert 'path:' not in s and 'INNONETWORK_LOCAL_PATH' not in s
 if 'resolve' in args:
  pins=[]
- for name,repo,sha in [('innonetwork','InnoNetwork','44e4ca28c50c03f817231a077c0f3bdfdbc859c8'),('innonetwork-protobuf','InnoNetwork-Protobuf',('b' if os.environ['WRONG_PIN']=='adapter' else 'a')*40)]:
-  pins.append({'identity':name,'kind':'remoteSourceControl','location':'https://github.com/InnoSquadCorp/'+repo+'.git','state':{'version':'6.1.1','revision':sha}})
+ for name,repo,sha in [('innonetwork','InnoNetwork','3b7418fdde13320318568f55f39c7c09133722ff'),('innonetwork-protobuf','InnoNetwork-Protobuf',('b' if os.environ['WRONG_PIN']=='adapter' else 'a')*40)]:
+  pins.append({'identity':name,'kind':'remoteSourceControl','location':'https://github.com/InnoSquadCorp/'+repo+'.git','state':{'version':'7.0.0','revision':sha}})
  if os.environ['WRONG_PIN']=='core': pins[0]['state']['revision']='b'*40
  if os.environ['WRONG_PIN']=='missing': pins.pop()
  if os.environ['WRONG_PIN']=='duplicate': pins.append(pins[-1])
@@ -51,7 +51,7 @@ exec "$REAL_RUBY" "$@"
             env={**os.environ,'PATH':str(tools)+os.pathsep+os.environ['PATH'],'REAL_RUBY':ruby,
                  'COMMAND_LOG':str(log),'FAIL_PATTERN':failure,'WRONG_PIN':wrong_pin,
                  'RUNNER_TEMP':str(root),'INNONETWORK_LOCAL_PATH':'must-be-unset'}
-            result=subprocess.run(['/bin/bash',str(root/'Scripts/validate_published_consumer.sh'),'6.1.1','a'*40],env=env,capture_output=True,text=True)
+            result=subprocess.run(['/bin/bash',str(root/'Scripts/validate_published_consumer.sh'),'7.0.0','a'*40],env=env,capture_output=True,text=True)
             return result,log.read_text() if log.exists() else ''
 
     def test_exact_remote_identity_and_both_products(self):

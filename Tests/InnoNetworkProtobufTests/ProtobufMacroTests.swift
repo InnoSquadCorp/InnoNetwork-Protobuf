@@ -52,7 +52,7 @@ struct ProtobufMacroTests {
         let client = DefaultNetworkClient(
             configuration: .safeDefaults(baseURL: URL(string: "https://example.com")!), session: session)
         let endpoint = MacroEcho(id: "team/a", body: body, query: EchoQuery(tag: ["second", "third"]))
-        #expect(try await OperationNetworkClient(client: client).start(endpoint).value() == body)
+        #expect(try await client.start(endpoint).value() == body)
         let request = try #require(session.capturedRequest)
         #expect(request.url?.absoluteString == "https://example.com/echo/team%2Fa?tag=first&tag=second&tag=third")
         #expect(request.httpBody == (try body.serializedData()))

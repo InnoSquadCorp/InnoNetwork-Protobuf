@@ -2,7 +2,10 @@
 
 [English](README.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-[6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
+[7.0.0](docs/releases/7.0.0.md)
+
+<!-- release-candidate -->
+7.0.0 es una versión candidata aún no publicada, por lo que su página de versión todavía no existe; el adaptador publicado más reciente es [6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), que requiere exactamente InnoNetwork 6.1.1.
 
 <!-- section:1 -->
 ## Alcance
@@ -14,7 +17,7 @@ Las siete guías rápidas cubren la misma versión estable, instalación, ejempl
 <!-- section:2 -->
 ## Requisitos
 
-Swift 6.2 o posterior, modo de lenguaje Swift 6. Solo Apple: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core está fijado exactamente a InnoNetwork 6.1.1.
+Swift 6.2 o posterior, modo de lenguaje Swift 6. Solo Apple: iOS 16+, macOS 14+, tvOS 16+, watchOS 9+, visionOS 1+. Core está fijado exactamente a InnoNetwork 7.0.0.
 
 SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 
@@ -24,8 +27,8 @@ SwiftProtobuf 1.38.1+; SwiftSyntax 604.0.x (compiler host).
 Añade estas dependencias y después los productos al target consumidor.
 
 ```swift
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "6.1.1"),
-.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "6.1.1"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork.git", exact: "7.0.0"),
+.package(url: "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git", from: "7.0.0"),
 .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
 ```
 
@@ -75,7 +78,7 @@ La ejecución lanza NetworkError. Configuración, codificación y límites invá
 <!-- section:6 -->
 ## Migración
 
-La ausencia de cuerpo difiere de un mensaje codificado en cero bytes. Para HTTP 204/205 usa response: .empty() y EmptyResponse; Google_Protobuf_Empty es un mensaje protobuf. application/protobuf es el valor predeterminado; el formato heredado requiere selección explícita. No se reenvía automáticamente tras 415. Desde 3.0.1 sustituye protocolo, cliente y ProtobufCodingOptions antiguos por la macro o EncodedAPIDefinition y ProtobufCodecOptions direccionales.
+La ausencia de cuerpo difiere de un mensaje codificado en cero bytes. Para HTTP 204/205 usa response: .empty() y EmptyResponse; Google_Protobuf_Empty es un mensaje protobuf. application/protobuf es el valor predeterminado; el formato heredado requiere selección explícita. No se reenvía automáticamente tras 415. Desde 3.0.1 sustituye protocolo, cliente y ProtobufCodingOptions antiguos por la macro o EncodedAPIDefinition y ProtobufCodecOptions direccionales. Desde 6.1.1 actualiza Core y el adaptador a la vez: inicia las operaciones con client.start(request), lee el valor sin carga útil en error.summary porque OperationNetworkClient y NetworkFailure se han eliminado, y detecta una respuesta que supera el límite de bytes como .policyRejected(.responseBodyLimitExceeded(...)) en lugar de .underlying.
 
 <!-- section:7 -->
 ## Documentación y validación
@@ -84,10 +87,11 @@ Ejecuta estas comprobaciones desde este repositorio. Las pruebas estáticas no s
 
 - [Technical guide (English)](docs/GUIDE.md)
 - [Documentation map / historical evidence](docs/README.md)
-- [Migration (English)](docs/MIGRATION_6_0.md)
+- [Migration from 6.1.1 (English)](docs/MIGRATION_7_0.md)
+- [Migration from 3.0.1 (English)](docs/MIGRATION_6_0.md)
 - [API stability](API_STABILITY.md)
 - [AI development skill](skills/README.md)
-- [Release qualification record](docs/releases/6.1.1.md)
+- [Release qualification record](docs/releases/7.0.0.md)
 - [Roadmap](docs/ROADMAP.md)
 - [MIT License](LICENSE)
 

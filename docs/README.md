@@ -1,6 +1,7 @@
 # Documentation map
 
-Current stable baseline: [InnoNetwork-Protobuf 6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), with Core exactly 6.1.1.
+Current candidate: InnoNetwork-Protobuf 7.0.0, with Core exactly 7.0.0. It is not published.
+Latest published baseline: [InnoNetwork-Protobuf 6.1.1](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1), with Core exactly 6.1.1.
 
 The seven README quick starts have matching scope and identical Swift examples.
 The English technical guide holds detailed contracts, examples and validation commands.
@@ -13,6 +14,7 @@ Translations are maintained guides, not a claim of native-speaker validation.
 - [CI_IMPACT_ROLLOUT](CI_IMPACT_ROLLOUT.md)
 - [GUIDE](GUIDE.md)
 - [MIGRATION_6_0](MIGRATION_6_0.md)
+- [MIGRATION_7_0](MIGRATION_7_0.md)
 - [MIGRATION_POLICY](MIGRATION_POLICY.md)
 - [RELEASE_POLICY](RELEASE_POLICY.md)
 - [ROADMAP](ROADMAP.md)
@@ -38,5 +40,6 @@ retroactively pass device/service acceptance or validate a later documentation e
 
 ## Release records
 
+- [7.0.0 qualification record](releases/7.0.0.md) (Draft; not published)
 - [6.1.1 qualification record](releases/6.1.1.md)
-- [Published tag](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)
+- [Published 6.1.1 tag](https://github.com/InnoSquadCorp/InnoNetwork-Protobuf/releases/tag/6.1.1)

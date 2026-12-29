@@ -109,9 +109,10 @@ struct ProtobufLimitBoundaryTests {
             do {
                 _ = try await client.request(request)
                 Issue.record("N-1 collection budget was ignored")
-            } catch NetworkError.underlying(let failure, _) {
+            } catch NetworkError.policyRejected(.responseBodyLimitExceeded(let limit, let observed)) {
                 // Core collection rejects before protobuf decoding; retain its category.
-                #expect(failure.code == NetworkErrorCode.responseBodyLimitExceeded.rawValue)
+                #expect(limit == Int64(bytes.count + delta))
+                #expect(observed > limit)
             }
         } else {
             #expect(try await client.request(request) == expected)
@@ -174,7 +175,7 @@ struct ProtobufSharedRequestTests {
         try await withThrowingTaskGroup(of: Google_Protobuf_StringValue.self) { group in
             for _ in 0..<calls {
                 group.addTask {
-                    if operationRoute { return try await OperationNetworkClient(client: client).start(request).value() }
+                    if operationRoute { return try await client.start(request).value() }
                     return try await client.request(request)
                 }
             }

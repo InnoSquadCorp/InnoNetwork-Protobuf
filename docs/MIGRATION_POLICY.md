@@ -14,6 +14,17 @@
 - Internal details are not migration-contract items.
 - Changes to SPI imports, local workspace wiring, or adapter internals do not require public migration docs unless they affect documented behavior.
 
+## 6.1.1 to 7.0.0
+
+- Upgrade `InnoNetwork` and `InnoNetwork-Protobuf` as a coordinated pair.
+  Adapter 7.0.0 pins core 7.0.0 exactly; adapter 6.1.1 pins core 6.1.1 exactly.
+- The adapter's public API is unchanged. Call sites change only where they
+  used core names that 7.0 removed (`OperationNetworkClient`, `NetworkFailure`)
+  or matched failures that 7.0 reports in new `NetworkError` cases.
+- Follow [the 7.0.0 migration notes](MIGRATION_7_0.md) and core's own guide
+  linked there.
+- Platform floors, product names and the module name are unchanged.
+
 ## 3.0.1 to 6.1.1
 
 - Upgrade `InnoNetwork` and `InnoNetwork-Protobuf` as a coordinated pair.
@@ -27,9 +38,9 @@
 ### Repository and package naming
 
 - Canonical repository: `https://github.com/InnoSquadCorp/InnoNetwork-Protobuf`.
-- New 6.1.1 integrations should select product `InnoNetwork-Protobuf` and keep
+- New integrations should select product `InnoNetwork-Protobuf` and keep
   `import InnoNetworkProtobuf` in Swift source.
-- The legacy product `InnoNetworkProtobuf` is still available in 6.1.1. Both
+- The legacy product `InnoNetworkProtobuf` is still available in 6.1.1 and 7.0.0. Both
   products expose the same module; do not depend on both simultaneously.
 - When changing the dependency URL, also change the `.product(..., package:)`
   reference to `InnoNetwork-Protobuf` (unless an explicit package alias is in

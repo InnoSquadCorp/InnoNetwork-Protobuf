@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "manifest_sha256": "4bc695d7d5e13b014b42019f6ef841998e0fbf9fc49c2fcc0d8c56ad692e194d",
+  "manifest_sha256": "dae96e3ca7afd59cb90603cc7a971280095a622f3021f39dbaa9301b3037fcdd",
   "targets": {
     "InnoNetworkProtobufMacros": {
       "kind": "macro",
